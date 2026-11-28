@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator BEP &amp; HPP Kerajinan - PKWU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--navy:#0f2a4a;--teal:#0d9488;--teal-d:#0f766e;--bg:#f0fdfa;--ink:#0f172a;--mut:#475569;--line:#cbd5e1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins','Inter','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);min-height:100vh;padding-bottom:72px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+.bar{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--teal);display:grid;place-items:center;font-size:18px}
+.brand small{display:block;font-weight:400;font-size:11px;opacity:.8;line-height:1.2}
+nav{display:flex;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px;display:flex;align-items:center;gap:6px}
+nav a.on,nav a:hover{background:var(--teal)}
+@media(max-width:820px){nav{position:fixed;bottom:0;left:0;right:0;background:var(--navy);justify-content:space-around;padding:6px;z-index:30}
+ nav a{flex-direction:column;font-size:11px;gap:2px;padding:6px 8px}nav a i{font-size:18px}}
+main{max-width:1100px;margin:0 auto;padding:20px 16px}
+.page{display:none}.page.on{display:block;animation:f .25s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.2;color:var(--navy)}h2{font-size:22px;color:var(--navy);margin-bottom:10px}h3{font-size:17px;color:var(--teal-d)}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;box-shadow:0 2px 8px rgba(15,42,74,.06)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font:600 15px 'Poppins',sans-serif;cursor:pointer;text-decoration:none;color:#fff;background:var(--teal)}
+.btn:hover{background:var(--teal-d)}.btn.nv{background:var(--navy)}.btn.ln{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;margin-bottom:18px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.steps{counter-reset:s;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.steps div{counter-increment:s;background:#fff;border-radius:12px;padding:12px 14px;border:1px solid #e2e8f0;font-size:14px}
+.steps div:before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-right:8px}
+.f{background:var(--navy);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;margin:8px 0;overflow-x:auto}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.flow span{background:#ccfbf1;color:var(--navy);padding:8px 12px;border-radius:10px;font-weight:600;font-size:14px}
+label{display:block;font-size:14px;font-weight:500;margin-top:10px}
+label small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+input,select{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;font:16px 'Poppins',sans-serif;margin-top:4px}
+input:focus,select:focus,.btn:focus-visible,nav a:focus-visible{outline:3px solid #5eead4;border-color:var(--teal)}
+.sum{background:#ccfbf1;border-radius:10px;padding:8px 12px;margin-top:10px;font-weight:600;color:var(--navy)}
+.kpi{text-align:center}.kpi small{color:var(--mut);display:block;font-size:13px}.kpi b{font-size:22px;color:var(--navy)}
+.badge{display:inline-block;padding:6px 16px;border-radius:99px;font-weight:700;color:#fff}
+.Laba{background:#16a34a}.Rugi{background:#dc2626}.Impas{background:#d97706}
+.warn{background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:10px 14px;color:#78350f;margin-top:10px}
+.cv{position:relative;height:340px}
+.q{border-top:1px dashed var(--line);padding-top:6px;margin-top:8px}.ok{color:#15803d;font-weight:600}.no{color:#b91c1c;font-weight:600}
+.hint{font-size:13px;color:var(--mut)}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:16px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <div class="brand" onclick="location.hash='beranda'"><div class="logo"><i class="fa-solid fa-calculator"></i></div><div>Kalkulator BEP &amp; HPP Kerajinan<small>PKWU Fase E &middot; SMAN 3 Bulukumba</small></div></div>
+ <nav id="nav">
+  <a href="#beranda" data-p="beranda"><i class="fa-solid fa-house"></i>Beranda</a>
+  <a href="#materi" data-p="materi"><i class="fa-solid fa-book-open"></i>Materi</a>
+  <a href="#kalkulator" data-p="kalkulator"><i class="fa-solid fa-calculator"></i>Kalkulator</a>
+  <a href="#hasil" data-p="hasil"><i class="fa-solid fa-chart-line"></i>Hasil</a>
+  <a href="#evaluasi" data-p="evaluasi"><i class="fa-solid fa-clipboard-check"></i>Evaluasi</a>
+ </nav>
+</div></header>
+
+<main>
+<!-- 1. BERANDA -->
+<section id="beranda" class="page">
+ <div class="hero">
+  <div>
+   <h1>Selamat Datang di Kalkulator Finansial PKWU</h1>
+   <p style="margin-top:10px;color:var(--mut)">Belajar hitung HPP &amp; BEP jadi lebih mudah dan cepat! Rencanakan usaha kerajinanmu dengan simulasi yang akurat.</p>
+   <div class="row"><a class="btn" href="#materi"><i class="fa-solid fa-book-open"></i> Mulai Belajar</a><a class="btn nv" href="#kalkulator"><i class="fa-solid fa-play"></i> Mulai Simulasi</a></div>
+  </div>
+  <svg viewBox="0 0 360 260" role="img" aria-label="Ilustrasi wirausaha kerajinan dan grafik">
+   <rect width="360" height="260" rx="24" fill="#ccfbf1"/><rect x="40" y="150" width="140" height="70" rx="8" fill="#0f2a4a"/><path d="M30 150h160l-14-40H44z" fill="#0d9488"/>
+   <rect x="58" y="168" width="40" height="40" rx="4" fill="#99f6e4"/><rect x="112" y="168" width="52" height="52" rx="4" fill="#f59e0b"/>
+   <ellipse cx="85" cy="125" rx="22" ry="12" fill="#d97706"/><rect x="215" y="40" width="120" height="90" rx="10" fill="#fff"/>
+   <polyline points="228,115 255,90 280,100 322,55" fill="none" stroke="#0d9488" stroke-width="6" stroke-linecap="round"/>
+   <circle cx="300" cy="180" r="26" fill="#f59e0b"/><circle cx="300" cy="180" r="18" fill="none" stroke="#fff" stroke-width="3"/><text x="300" y="187" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">Rp</text>
+   <circle cx="240" cy="205" r="18" fill="#0d9488"/><circle cx="240" cy="205" r="11" fill="none" stroke="#fff" stroke-width="3"/>
+  </svg>
+ </div>
+ <div class="grid g2">
+  <div class="card"><h2>Tujuan Pembelajaran</h2><p>Peserta didik mampu merancang perencanaan usaha kerajinan yang mencakup penghitungan <b>Harga Pokok Produksi (HPP)</b> dan <b>Break Even Point (BEP)</b>.</p><p class="hint" style="margin-top:8px">Indikator: minimal 85% soal studi kasus perhitungan BEP &amp; HPP dijawab dengan akurat.</p></div>
+  <div class="card"><h2>Alur Belajar</h2><div class="steps" style="grid-template-columns:1fr 1fr"><div>Baca materi</div><div>Isi data biaya di kalkulator</div><div>Analisis hasil &amp; grafik</div><div>Unduh PDF / kerjakan evaluasi</div></div></div>
+ </div>
+</section>
+
+<!-- 2. MATERI -->
+<section id="materi" class="page">
+ <h2><i class="fa-solid fa-book-open"></i> Materi Ringkas: Biaya, HPP, dan BEP</h2>
+ <div class="flow"><span>Biaya Tetap (FC)</span>+<span>Biaya Variabel (VC)</span>&rarr;<span>HPP</span>&rarr;<span>Harga Jual</span>&rarr;<span>BEP</span></div>
+ <div class="grid g2">
+  <div class="card"><h3>Biaya Tetap (Fixed Cost)</h3><p>Biaya yang jumlahnya tidak berubah walau produksi naik atau turun dalam satu periode. Contoh: sewa tempat, penyusutan alat, gaji tetap.</p></div>
+  <div class="card"><h3>Biaya Variabel (Variable Cost)</h3><p>Biaya yang berubah mengikuti jumlah produksi. Contoh: bahan baku, upah per produk, kemasan.</p></div>
+  <div class="card"><h3>Harga Pokok Produksi (HPP)</h3><div class="f">HPP total = FC + (VC per unit &times; jumlah produksi)</div><div class="f">HPP per unit = HPP total &divide; jumlah produksi</div></div>
+  <div class="card"><h3>Harga Jual</h3><div class="f">Harga jual = HPP per unit &times; (1 + persen laba)</div><p class="hint">Contoh: HPP Rp33.000 dengan laba 30% &rarr; harga jual Rp42.900.</p></div>
+  <div class="card"><h3>Break Even Point (Titik Impas)</h3><div class="f">BEP unit = FC &divide; (harga jual &minus; VC per unit)</div><div class="f">BEP Rupiah = BEP unit &times; harga jual</div><p class="hint">Usaha impas bila penjualan sama dengan BEP; laba bila di atas BEP; rugi bila di bawah BEP.</p></div>
+  <div class="card"><h3>Contoh Singkat</h3><p>FC Rp1.600.000, VC Rp25.000/unit, harga jual Rp42.900. BEP = 1.600.000 &divide; (42.900 &minus; 25.000) = <b>89,4 unit</b> (dibulatkan ke atas menjadi 90 unit), atau sekitar <b>Rp3.835.000</b>.</p></div>
+ </div>
+ <div class="row"><a class="btn ln" href="#beranda">&larr; Beranda</a><a class="btn" href="#kalkulator">Ke Kalkulator &rarr;</a></div>
+</section>
+
+<!-- 3. KALKULATOR -->
+<section id="kalkulator" class="page">
+ <h2><i class="fa-solid fa-calculator"></i> Kalkulator Interaktif HPP &amp; BEP</h2>
+ <div class="row" style="margin:0 0 10px"><button class="btn ln" type="button" onclick="contoh()"><i class="fa-solid fa-wand-magic-sparkles"></i> Isi Contoh (Anyaman Bambu)</button><button class="btn ln" type="button" onclick="resetForm()"><i class="fa-solid fa-rotate-left"></i> Kosongkan</button></div>
+ <div class="grid g2">
+  <div class="card"><h3>1. Identitas</h3>
+   <label>Nama produk kerajinan<input id="nama" placeholder="mis. Anyaman bambu"></label>
+   <label>Nama siswa / kelas <small>Opsional, dicetak di laporan PDF</small><input id="siswa" placeholder="mis. Andi - X.2"></label>
+   <h3 style="margin-top:18px">4. Produksi &amp; Laba</h3>
+   <label>Jumlah produksi per periode (unit)<small>Contoh: per bulan</small><input id="q" type="number" min="0" inputmode="decimal"></label>
+   <label>Target laba (% dari HPP per unit)<input id="laba" type="number" min="0" inputmode="decimal" value="30"></label>
+   <label>Harga jual per unit (Rp) <small>Kosongkan agar dihitung otomatis dari HPP + laba</small><input id="pm" type="number" min="0" inputmode="decimal"></label>
+  </div>
+  <div class="card"><h3>2. Biaya Tetap per periode (Rp)</h3>
+   <label>Sewa tempat<input class="fc" type="number" min="0" inputmode="decimal" id="f1"></label>
+   <label>Penyusutan peralatan<input class="fc" type="number" min="0" inputmode="decimal" id="f2"></label>
+   <label>Gaji / upah tetap<input class="fc" type="number" min="0" inputmode="decimal" id="f3"></label>
+   <label>Biaya tetap lain<input class="fc" type="number" min="0" inputmode="decimal" id="f4"></label>
+   <div class="sum">Total Biaya Tetap: <span id="sFC">Rp0</span></div>
+   <h3 style="margin-top:18px">3. Biaya Variabel per unit (Rp)</h3>
+   <label>Bahan baku<input class="vc" type="number" min="0" inputmode="decimal" id="v1"></label>
+   <label>Tenaga kerja langsung<input class="vc" type="number" min="0" inputmode="decimal" id="v2"></label>
+   <label>Kemasan &amp; lain-lain<input class="vc" type="number" min="0" inputmode="decimal" id="v3"></label>
+   <div class="sum">Biaya Variabel per unit: <span id="sVC">Rp0</span></div>
+  </div>
+ </div>
+ <div id="err" class="warn" hidden></div>
+ <div class="row"><a class="btn ln" href="#materi">&larr; Materi</a><button class="btn" type="button" onclick="hitung()"><i class="fa-solid fa-equals"></i> Hitung Sekarang</button></div>
+</section>
+
+<!-- 4. HASIL -->
+<section id="hasil" class="page">
+ <h2><i class="fa-solid fa-chart-line"></i> Hasil Perhitungan &amp; Grafik BEP</h2>
+ <div id="kosong" class="card" hidden><p>Belum ada hasil perhitungan. Isi data di halaman Kalkulator terlebih dahulu.</p><div class="row"><a class="btn" href="#kalkulator">Ke Kalkulator</a></div></div>
+ <div id="isi" hidden>
+  <p id="jdl" style="margin-bottom:10px"></p>
+  <div class="grid g3" id="kpi"></div>
+  <div class="card" style="margin-top:14px"><div style="margin-bottom:8px">Status usaha: <span id="st" class="badge"></span></div><p id="tafsir"></p><div class="cv" style="margin-top:12px"><canvas id="chart" aria-label="Grafik titik impas"></canvas></div></div>
+  <div class="row"><a class="btn ln" href="#kalkulator">&larr; Ubah Data</a><button class="btn" type="button" onclick="pdf()"><i class="fa-solid fa-file-pdf"></i> Unduh Laporan PDF</button><a class="btn nv" href="#evaluasi">Latihan Soal</a></div>
+ </div>
+</section>
+
+<!-- 5. EVALUASI -->
+<section id="evaluasi" class="page">
+ <h2><i class="fa-solid fa-clipboard-check"></i> Evaluasi Studi Kasus Usaha Kerajinan</h2>
+ <p class="hint" style="margin-bottom:10px">Jawab dengan angka tanpa titik pemisah ribuan. Pembulatan toleransi &plusmn;1 atau 1%. Target ketuntasan: 85%.</p>
+ <div id="cases" class="grid"></div>
+ <div id="skor" class="card" hidden style="margin-top:14px"></div>
+ <div class="row"><button class="btn" type="button" onclick="kirim()"><i class="fa-solid fa-paper-plane"></i> Kirim Jawaban</button><button class="btn ln" type="button" onclick="renderCases()"><i class="fa-solid fa-rotate-left"></i> Ulangi</button><a class="btn nv" href="#beranda">Kembali ke Beranda</a></div>
+</section>
+</main>
+<footer>Karya digital oleh Rini Warnida &middot; PKWU Fase E &middot; SMAN 3 Bulukumba</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),nf=n=>(Math.round(n*100)/100).toLocaleString('id-ID');
+const num=id=>Math.max(0,parseFloat($(id).value)||0);
+let R=null,ch=null;
+try{R=JSON.parse(sessionStorage.getItem('bep')||'null')}catch(e){}
+
+/* ===== Mesin hitung (dipakai kalkulator & evaluasi) ===== */
+function calc(d){
+ const hppT=d.fc+d.vc*d.q,hpp=d.q>0?hppT/d.q:0;
+ const p=d.p>0?d.p:hpp*(1+(d.laba||0)/100),cm=p-d.vc;
+ const bepU=cm>0?d.fc/cm:null,bepR=bepU===null?null:bepU*p,profit=d.q*cm-d.fc;
+ return Object.assign({},d,{hppT,hpp,p,cm,bepU,bepR,profit,status:profit>0.5?'Laba':profit<-0.5?'Rugi':'Impas'});
+}
+
+/* ===== Navigasi ===== */
+function route(){
+ const h=(location.hash||'#beranda').slice(1),id=$('#'+h)&&$('#'+h).classList.contains('page')?h:'beranda';
+ $$('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+ $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===id));
+ scrollTo(0,0);if(id==='hasil')showHasil();
+}
+addEventListener('hashchange',route);
+
+/* ===== Kalkulator ===== */
+function sums(){$('#sFC').textContent=rp($$('.fc').reduce((a,e)=>a+(+e.value||0),0));$('#sVC').textContent=rp($$('.vc').reduce((a,e)=>a+(+e.value||0),0));}
+$$('.fc,.vc').forEach(e=>e.addEventListener('input',sums));
+function contoh(){
+ const v={nama:'Anyaman bambu',q:200,laba:30,pm:'',f1:500000,f2:200000,f3:800000,f4:100000,v1:15000,v2:8000,v3:2000};
+ for(const k in v)$('#'+k).value=v[k];sums();
+}
+function resetForm(){$$('#kalkulator input').forEach(e=>e.value='');$('#laba').value=30;sums();$('#err').hidden=true;}
+function hitung(){
+ const fc=$$('.fc').reduce((a,e)=>a+Math.max(0,+e.value||0),0),vc=$$('.vc').reduce((a,e)=>a+Math.max(0,+e.value||0),0),q=num('#q'),err=$('#err');
+ err.hidden=true;
+ if(q<=0){err.textContent='Jumlah produksi harus lebih dari 0.';err.hidden=false;return;}
+ if(fc+vc<=0){err.textContent='Isi minimal satu komponen biaya.';err.hidden=false;return;}
+ const r=calc({fc:fc,vc:vc,q:q,laba:num('#laba'),p:num('#pm')});
+ if(r.bepU===null){err.textContent='Harga jual ('+rp(r.p)+') harus lebih besar dari biaya variabel per unit ('+rp(vc)+'). BEP tidak dapat dihitung.';err.hidden=false;return;}
+ r.nama=$('#nama').value.trim()||'Produk kerajinan';r.siswa=$('#siswa').value.trim();
+ R=r;sessionStorage.setItem('bep',JSON.stringify(r));location.hash='hasil';
+}
+
+/* ===== Hasil & grafik ===== */
+function showHasil(){
+ $('#kosong').hidden=!!R;$('#isi').hidden=!R;if(!R)return;
+ const r=R;
+ $('#jdl').innerHTML='Produk: <b>'+r.nama+'</b> &middot; Produksi: <b>'+nf(r.q)+' unit</b>';
+ const k=[['HPP per unit',rp(r.hpp)],['Harga jual per unit',rp(r.p)],['BEP (unit)',nf(Math.ceil(r.bepU-1e-9))+' unit'],['BEP (Rupiah)',rp(r.bepR)],['Total HPP',rp(r.hppT)],['Laba / (Rugi)',(r.profit<0?'-':'')+rp(Math.abs(r.profit))]];
+ $('#kpi').innerHTML=k.map(x=>'<div class="card kpi"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('');
+ const st=$('#st');st.textContent=r.status;st.className='badge '+r.status;
+ const sel=r.q-r.bepU;
+ $('#tafsir').textContent=r.status==='Laba'?'Produksi '+nf(r.q)+' unit melampaui BEP sebanyak '+nf(sel)+' unit, sehingga usaha memperoleh laba '+rp(r.profit)+'.':r.status==='Rugi'?'Produksi '+nf(r.q)+' unit belum mencapai BEP. Kekurangan '+nf(-sel)+' unit; usaha rugi '+rp(-r.profit)+'. Pertimbangkan menaikkan penjualan, harga, atau menekan biaya.':'Produksi tepat berada di titik impas: tidak laba dan tidak rugi.';
+ draw(r);
+}
+function draw(r){
+ if(!window.Chart)return;if(ch)ch.destroy();
+ const mx=Math.max(r.q,r.bepU)*1.4,ln=(l,c,a,d)=>({label:l,data:a,borderColor:c,borderWidth:3,pointRadius:0,borderDash:d||[]});
+ ch=new Chart($('#chart'),{type:'line',data:{datasets:[
+  ln('Pendapatan','#0d9488',[{x:0,y:0},{x:mx,y:r.p*mx}]),
+  ln('Total Biaya','#dc2626',[{x:0,y:r.fc},{x:mx,y:r.fc+r.vc*mx}]),
+  ln('Biaya Tetap','#64748b',[{x:0,y:r.fc},{x:mx,y:r.fc}],[6,6]),
+  {label:'Titik BEP',data:[{x:r.bepU,y:r.bepR}],borderColor:'#0f2a4a',backgroundColor:'#f59e0b',pointRadius:8,showLine:false}
+ ]},options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,
+  scales:{x:{type:'linear',title:{display:true,text:'Jumlah unit'}},y:{title:{display:true,text:'Rupiah'},ticks:{callback:v=>(v/1e6).toLocaleString('id-ID')+' jt'}}},
+  plugins:{tooltip:{callbacks:{label:c=>c.dataset.label+': '+rp(c.parsed.y)}}}}});
+}
+function pdf(){
+ if(!window.jspdf){alert('Pustaka PDF belum termuat. Periksa koneksi internet lalu coba lagi.');return;}
+ const r=R,d=new jspdf.jsPDF(),L=[];let y=18;
+ const t=(s,sz,b)=>{d.setFontSize(sz||11);d.setFont('helvetica',b?'bold':'normal');d.text(s,15,y);y+=(sz||11)*0.5+2.5;};
+ t('LAPORAN ANALISIS HPP & BEP',16,1);t('Kalkulator BEP & HPP Kerajinan - PKWU Fase E - SMAN 3 Bulukumba',9);
+ t('Tanggal: '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+(r.siswa?'   |   Siswa: '+r.siswa:''),9);y+=3;
+ t('Produk: '+r.nama,12,1);y+=2;
+ t('DATA INPUT',11,1);
+ [['Total biaya tetap per periode',rp(r.fc)],['Biaya variabel per unit',rp(r.vc)],['Jumlah produksi',nf(r.q)+' unit'],['Target laba',nf(r.laba||0)+'% dari HPP']].forEach(x=>t(x[0]+': '+x[1]));y+=2;
+ t('HASIL PERHITUNGAN',11,1);
+ [['Total HPP',rp(r.hppT)],['HPP per unit',rp(r.hpp)],['Harga jual per unit',rp(r.p)],['BEP (unit)',nf(Math.ceil(r.bepU-1e-9))+' unit'],['BEP (Rupiah)',rp(r.bepR)],['Laba / (Rugi) pada produksi',(r.profit<0?'-':'')+rp(Math.abs(r.profit))],['Status usaha',r.status]].forEach(x=>t(x[0]+': '+x[1]));y+=3;
+ if(window.Chart&&ch){d.addImage($('#chart').toDataURL('image/png',1),'PNG',15,y,180,90);y+=96;}
+ d.setFontSize(8);d.text('Rumus: HPP = FC + VC x Q | BEP unit = FC / (Harga jual - VC per unit) | BEP Rp = BEP unit x Harga jual',15,y);
+ d.save('Laporan_BEP_HPP_'+r.nama.replace(/\W+/g,'_')+'.pdf');
+}
+
+/* ===== Evaluasi ===== */
+const CASES=[
+ {j:'Miniatur Perahu Phinisi',t:'Pengrajin di Bira membuat miniatur perahu Phinisi. Biaya tetap Rp1.200.000 per bulan, biaya variabel Rp60.000 per unit, harga jual Rp100.000 per unit, dan produksi 60 unit per bulan.',d:{fc:1200000,vc:60000,p:100000,q:60},s:['bepU','bepR','profit']},
+ {j:'Anyaman Bambu',t:'Kelompok usaha anyaman bambu memiliki biaya tetap Rp900.000 per bulan, memproduksi 150 unit dengan biaya variabel Rp12.000 per unit, dan menginginkan laba 25% dari HPP per unit.',d:{fc:900000,vc:12000,q:150,laba:25,p:0},s:['hpp','p','bepU']},
+ {j:'Tenun Sutra',t:'Usaha tenun memiliki biaya tetap Rp2.000.000 per bulan, biaya variabel Rp150.000 per unit, harga jual Rp250.000 per unit, dan produksi 40 unit. Tentukan BEP dan status usaha.',d:{fc:2000000,vc:150000,p:250000,q:40},s:['bepU','status']}
+];
+const QL={hpp:'HPP per unit (Rp)',p:'Harga jual per unit (Rp)',bepU:'BEP dalam unit',bepR:'BEP dalam Rupiah',profit:'Laba / (Rugi) pada produksi (Rp, rugi bernilai negatif)',status:'Status usaha'};
+function renderCases(){
+ $('#skor').hidden=true;
+ $('#cases').innerHTML=CASES.map((c,i)=>'<div class="card"><h3>Studi Kasus '+(i+1)+': '+c.j+'</h3><p>'+c.t+'</p>'+c.s.map(k=>'<div class="q"><label>'+QL[k]+(k==='status'?'<select id="a'+i+k+'"><option value="">- pilih -</option><option>Laba</option><option>Rugi</option><option>Impas</option></select>':'<input id="a'+i+k+'" type="number" step="any" inputmode="decimal">')+'</label><div id="r'+i+k+'"></div></div>').join('')+'</div>').join('');
+}
+function kirim(){
+ let n=0,ok=0;
+ CASES.forEach((c,i)=>{const e=calc(c.d);c.s.forEach(k=>{
+  n++;const v=$('#a'+i+k).value,box=$('#r'+i+k);let exp=e[k],good,show;
+  if(k==='status'){good=v===exp;show=exp;}
+  else{const a=parseFloat(v);good=!isNaN(a)&&Math.abs(a-exp)<=Math.max(1,Math.abs(exp)*0.01);show=nf(exp);}
+  if(good)ok++;
+  box.innerHTML=good?'<span class="ok"><i class="fa-solid fa-circle-check"></i> Benar</span>':'<span class="no"><i class="fa-solid fa-circle-xmark"></i> Belum tepat.</span> <span class="hint">Jawaban: '+show+'</span>';
+ });});
+ const s=Math.round(ok/n*100),lulus=s>=85;
+ $('#skor').hidden=false;$('#skor').innerHTML='<h3>Skor: '+s+' ('+ok+' dari '+n+' benar)</h3><p>'+(lulus?'Selamat, kamu mencapai ketuntasan (&ge; 85).':'Belum tuntas. Pelajari lagi materi, coba hitung di kalkulator, lalu ulangi.')+'</p>';
+ $('#skor').scrollIntoView({behavior:'smooth'});
+}
+
+renderCases();sums();route();
+</script>
+</body>
+</html>
